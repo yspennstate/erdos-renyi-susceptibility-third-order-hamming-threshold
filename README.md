@@ -1,0 +1,7 @@
+# The n^(-2) term of the subcritical Erdős-Rényi susceptibility and a third-order lower bound for the Hamming-graph percolation threshold
+
+Yitzchak Shmalo
+
+Let p_c be the critical value of bond percolation on the Hamming graph K_n^d, defined by the condition that the expected cluster size equals lambda n^(d/3). Federico, van der Hofstad, den Hollander and Hulshof determined p_c up to an error O(n^(-3)) + O(n^(-1-d/3)); for d >= 7 the term of order n^(-3) lies outside the critical window and has not been identified. We prove that for every fixed d >= 7 and lambda > 0, liminf of n^3 [p_c - 1/(dn) - a(d)/n^2] is at least b(d) + 1/(d^2 (d-2)), with explicit rational functions a and b; at d = 7 the right side is 652963/3333960, about 0.19585. The ingredient b(d) comes from a new term in the subcritical Erdős-Rényi susceptibility: for G(n, c/n) with c in a compact subset of (0,1), the expected size of the component of a vertex is f(c) + g(c)/n + h(c)/n^2 + O(n^(-3)), where h(c) = c^2 (24 + 6c^3 - 16c^4 + 8c^5 - c^6) / [12 (1-c)^7]. The increment 1/[d^2 (d-2)] comes from keeping self-avoidance in a sum over paths compressed along coordinate lines. The existence of the third coefficient, its value and any matching upper bound remain open.
+
+`main.tex` and `main.pdf` are the paper. The scripts in `code/` (`README.md`, `block_exact.py`, `check_returns.py`, `coefficients.py`, `er_exact.py`) produce the files in `data/`; each remark in the paper that quotes a number names the script behind it.

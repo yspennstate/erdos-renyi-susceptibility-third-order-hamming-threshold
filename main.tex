@@ -1,0 +1,435 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[ER susceptibility and a third-order bound for Hamming graphs]{The $n^{-2}$ term of the subcritical Erd\H{o}s--R\'enyi susceptibility and a third-order lower bound for the Hamming-graph percolation threshold}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $p_c$ be the critical value of bond percolation on the Hamming graph $K_n^d$, defined by the condition that the expected cluster size equals $\lambda n^{d/3}$. Federico, van der Hofstad, den Hollander and Hulshof determined $p_c$ up to an error $O(n^{-3})+O(n^{-1-d/3})$; for $d\ge7$ the term of order $n^{-3}$ lies outside the critical window and has not been identified. We prove that for every fixed $d\ge7$ and $\lambda>0$,
+\[
+\liminf_{n\to\infty}n^3\Big[p_c-\frac1{dn}-\frac{a(d)}{n^2}\Big]\ge b(d)+\frac1{d^2(d-2)},
+\]
+with explicit rational functions $a$ and $b$; at $d=7$ the right side is $652963/3333960\approx0.19585$. The ingredient $b(d)$ comes from a new term in the subcritical Erd\H{o}s--R\'enyi susceptibility: for $G(n,c/n)$ with $c$ in a compact subset of $(0,1)$, the expected size of the component of a vertex is $f(c)+g(c)/n+h(c)/n^2+O(n^{-3})$, where $h(c)=c^2(24+6c^3-16c^4+8c^5-c^6)/[12(1-c)^7]$. The increment $1/[d^2(d-2)]$ comes from keeping self-avoidance in a sum over paths compressed along coordinate lines. In the normalization by the degree $m=d(n-1)$ the bound says that the coefficient of $m^{-3}$, if it exists, is at least $-(15d^5-42d^4+25d^3-7d^2+5d-2)/[6(d-2)(d-1)^5]$, a negative number. The existence of the third coefficient, its value and any matching upper bound remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Hamming graph $H(d,n)=K_n^d$ is the Cartesian product of $d$ complete graphs on the vertex set $[n]=\{1,\dots,n\}$: two vertices of $[n]^d$ are adjacent when they differ in exactly one coordinate. It has $V=n^d$ vertices and degree $m=d(n-1)$. In Bernoulli bond percolation each edge is open independently with probability $p$, and $\chi(p)=\mathbb{E}_p|\mathcal C(0)|$ is the expected size of the cluster of a vertex. Following Borgs, Chayes, van der Hofstad, Slade and Spencer~\cite{BCHSS05a}, for fixed $\lambda>0$ the critical value $p_c=p_c(\lambda)$ is the unique $p$ with
+\begin{equation}\label{eq:pc}
+\chi(p_c)=\lambda V^{1/3}=\lambda n^{d/3}.
+\end{equation}
+The scaling window around $p_c$ has width of order $m^{-1}V^{-1/3}$, and different values of $\lambda$ change $p_c$ by $O(m^{-1}V^{-1/3})$~\cite[(1.8)]{FvdHdHH20}, which rests on~\cite[Theorem~1.1]{BCHSS05a} and on the triangle condition for $H(d,n)$ proved in~\cite[Theorem~1.3]{BCHSS05b}.
+
+Federico, van der Hofstad, den Hollander and Hulshof~\cite[Theorem~1.1, (1.9)]{FvdHdHH20} proved that for all $d\ge2$ and $\lambda>0$
+\begin{equation}\label{eq:FvdHdHH}
+p_c=\frac1m+\frac{2d^2-1}{2(d-1)^2}\,\frac1{m^2}+O(m^{-3})+O(m^{-1}V^{-1/3}).
+\end{equation}
+For $d\le6$ the term $O(m^{-3})$ is at most of the order of the window, so~\eqref{eq:FvdHdHH} is an asymptotically precise expansion of $p_c$. They conjectured~\cite[(1.12)]{FvdHdHH20} that for every $d$ there is an expansion $p_c=\sum_k c_k(d)m^{-k}+O(m^{-1}V^{-1/3})$. Heydenreich and van der Hofstad state this conjecture in~\cite[Open Problem~15.10]{HvdH17} (cited in~\cite{FvdHdHH20} as Open Problem~15.4 of a preliminary version); there~\cite[(15.5.7)]{HvdH17} the expansion is written in powers of $n^{-1}$ as $p_c(K_n^d;\lambda)=\sum_{i=1}^{d/3}a_i(d)n^{-i}+O(n^{-1-d/3})$. The relevant terms are those with $m^{-k}\gg m^{-1}V^{-1/3}$, that is $k<1+d/3$, so $k\le\lceil d/3\rceil$. Read literally, the upper limit $\lfloor d/3\rfloor$ in~\cite[(1.12)]{FvdHdHH20} would exclude an $m^{-3}$ term for $d=7,8$. Since $m^{-k}\gg m^{-1}V^{-1/3}$ exactly when $k\le\lceil d/3\rceil$, we read the conjecture with upper limit $\lceil d/3\rceil$. The same applies to the upper limit $d/3$ in~\cite[(15.5.7)]{HvdH17}, and the text of~\cite{HvdH17} following (15.5.7) states that for $d\ge7$ also the third term becomes relevant. In the same place the coefficient $(2d^2-1)/[2(d-1)^2]$ is called $a_2(d)$ and attached to $n^{-2}$; it is the coefficient of $m^{-2}$, and the coefficient of $n^{-2}$ is $a(d)$ below. Thus for $d\ge7$ the first open quantity is the coefficient of $n^{-3}$ (equivalently of $m^{-3}$). We give an explicit lower bound for it.
+
+Put
+\begin{equation}\label{eq:ab}
+a(d)=\frac{2d^3-2d^2+2d-1}{2d^2(d-1)^2},\qquad
+b(d)=\frac{6d^7-18d^6+18d^5-27d^4+24d^3-13d^2+5d-1}{6d^3(d-1)^5}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Fix an integer $d\ge7$ and $\lambda>0$, and let $p_c$ be defined by~\eqref{eq:pc}. Then
+\[
+\liminf_{n\to\infty}n^3\Big[p_c-\frac1{dn}-\frac{a(d)}{n^2}\Big]\ge b(d)+\frac1{d^2(d-2)}.
+\]
+\end{theorem}
+
+The coefficients $1/d$ and $a(d)$ are those of~\eqref{eq:FvdHdHH} rewritten in powers of $n^{-1}$ (Remark~\ref{rem:coeffs}); Theorem~\ref{thm:main} concerns the next term. For $d=7$ the right side is $127871/666792+1/245=652963/3333960=0.195852\ldots$.
+
+In the normalization of~\eqref{eq:FvdHdHH} the theorem reads as follows.
+
+\begin{corollary}\label{cor:m}
+For fixed $d\ge7$ and $\lambda>0$,
+\[
+\liminf_{n\to\infty}m^3\Big[p_c-\frac1m-\frac{2d^2-1}{2(d-1)^2}\,\frac1{m^2}\Big]\ge-\frac{15d^5-42d^4+25d^3-7d^2+5d-2}{6(d-2)(d-1)^5}.
+\]
+\end{corollary}
+
+\begin{proof}
+Substitute $n=1+m/d$ into $1/(dn)+a/n^2+\beta/n^3$ with $\beta=b+1/[d^2(d-2)]$ and expand in powers of $m^{-1}$: the coefficients of $m^{-1}$ and $m^{-2}$ are $1$ and $(2d^2-1)/[2(d-1)^2]$, and the coefficient of $m^{-3}$ is the right side above. Since $n^3[p_c-1/(dn)-a/n^2-\beta/n^3]$ has nonnegative $\liminf$ and $m^3/n^3\to d^3$, and $m^3[1/(dn)+a/n^2+\beta/n^3-1/m-(2d^2-1)/(2(d-1)^2m^2)]$ converges to the right side, the claim follows.
+\end{proof}
+
+The right side of Corollary~\ref{cor:m} is negative for every $d\ge7$: it equals $-6647/9720\approx-0.684$ at $d=7$, $-0.549$ at $d=8$, $-0.390$ at $d=10$, $-0.155$ at $d=20$, and tends to $0$ as $d\to\infty$. So Theorem~\ref{thm:main} does not show that a term of order $m^{-3}$ is present, nor determine its sign. Equivalently, in the $n$-scale the two published terms of~\eqref{eq:FvdHdHH} contribute $(d^3+d-1)/[d^2(d-1)^2]$ to the coefficient of $n^{-3}$ ($349/1764\approx0.19785$ at $d=7$), and the bound of Theorem~\ref{thm:main} lies below this value. Theorem~\ref{thm:main} is partial progress on~\cite[Open Problem~15.10]{HvdH17}: it gives a one-sided bound on the first open coefficient, and the existence of that coefficient, its value and any matching upper bound remain open.
+
+The proof has two ingredients. The first is an expansion of the Erd\H{o}s--R\'enyi susceptibility one order beyond the known ones. Let $S=S(n,c)=\mathbb{E}|\mathcal C(1)|$ be the expected size of the component of a fixed vertex in $G(n,c/n)$.
+
+\begin{theorem}\label{thm:ER}
+Uniformly for $c$ in compact subsets of $(0,1)$,
+\[
+S(n,c)=f(c)+\frac{g(c)}n+\frac{h(c)}{n^2}+O(n^{-3}),
+\]
+where
+\[
+f=\frac1{1-c},\qquad g=\frac{c(c^3-2c^2+2c-2)}{2(1-c)^4},\qquad h=\frac{c^2(24+6c^3-16c^4+8c^5-c^6)}{12(1-c)^7}.
+\]
+\end{theorem}
+
+The term $g$ is known. Federico et al.~\cite[Theorem~1.2, (1.15)]{FvdHdHH20} give the expansion to order $n^{-1}$ for $p=\lambda/(n-1)$, and it agrees with $f+g/n$ after the substitution $\lambda=c(n-1)/n$. R\'ath~\cite[Theorem~1.4, (1.7)]{Rat18} gives it for $p=1-e^{-t/n}$ with error $O((1-t)^{-7}n^{-2})$ uniformly for $t\le1-n^{-1/3}$, and Janson and Luczak~\cite[Theorem~1.1, (1.3)]{JL08} give $S=(1-np)^{-1}(1+O(n^{-1}(1-np)^{-3}))$ uniformly for $np<1$. The coefficient $h$ of $n^{-2}$ does not appear in these works. Federico et al.~\cite[Section~1.7]{FvdHdHH20} expect that the susceptibility of $G(n,\lambda/(n-1))$ has ``an infinite polynomial expansion \dots\ in powers of $p$'', that is, an expansion to all orders in powers of $n^{-1}$; Theorem~\ref{thm:ER} gives its third term. Its singularity $h(c)\sim\frac74(1-c)^{-7}$ as $c\uparrow1$ matches the order of R\'ath's error term.
+
+The second ingredient is a path expansion on coordinate lines. Every line of $H(d,n)$ is a copy of $K_n$, and percolation on a line is $G(n,p)$. Federico et al.~\cite[Section~3, (3.3)--(3.6)]{FvdHdHH20} dominate the cluster by a Galton--Watson process whose offspring are line clusters, which gives $\chi\le S/(1-(d-1)(S-1))$ with $S$ evaluated at $c=np$. Inserting Theorem~\ref{thm:ER} into that bound gives Theorem~\ref{thm:main} with $b(d)$ in place of $b(d)+1/[d^2(d-2)]$. We write the same domination as a sum over paths compressed along lines, bound each path by the BK inequality~\cite{vdBK85}, and keep self-avoidance. Short alternating returns in two coordinates then remove a fraction $1/[(d-1)(d-2)n^2]$ of the paths per step, and this gives the increment $1/[d^2(d-2)]$.
+
+\smallskip
+\emph{What is new.} The coefficient $a(d)$ is~\eqref{eq:FvdHdHH} rewritten in powers of $n^{-1}$, and the Galton--Watson comparison is that of~\cite[Section~3]{FvdHdHH20}. The new results are the following. The first is the coefficient $h(c)$ of the subcritical Erd\H{o}s--R\'enyi susceptibility, with an $O(n^{-3})$ remainder uniform on compact subsets of $(0,1)$ (Theorem~\ref{thm:ER}); this extends~\cite[(1.15)]{FvdHdHH20} and~\cite[(1.7)]{Rat18} by one order for fixed subcritical $c$. The second is Theorem~\ref{thm:main}, an explicit lower bound on the coefficient of $n^{-3}$ in $p_c$ for $d\ge7$, a quantity that~\eqref{eq:FvdHdHH} bounds only by $O(m^{-3})$. Within it, the part $b(d)$ is what the comparison of~\cite{FvdHdHH20} yields once $h$ is known, and the increment $1/[d^2(d-2)]$ comes from self-avoidance of line-compressed paths (Lemmas~\ref{lem:block} and~\ref{lem:bonf}). No upper bound beyond~\eqref{eq:FvdHdHH} is obtained.
+
+\smallskip
+Section~\ref{sec:ER} proves Theorem~\ref{thm:ER}, and Section~\ref{sec:paths} proves Theorem~\ref{thm:main}. The programs cited in the remarks are in the directory \texttt{code/} that accompanies this paper, and their outputs are in \texttt{data/}. The numerical computations are checks and are not used in the proofs.
+
+\begin{remark}\label{rem:coeffs}
+The program \texttt{code/coefficients.py} verifies symbolically that the coefficients of $n^{-1}$ and $n^{-2}$ in $1/m+(2d^2-1)/[2(d-1)^2m^2]$ with $m=d(n-1)$ are $1/d$ and $a(d)$. It also verifies the expansion in Corollary~\ref{cor:m}, the value $(d^3+d-1)/[d^2(d-1)^2]$, and the numerical values at $d=7,8,10,20$ quoted above. Its output is \texttt{data/coefficients\_out.txt}.
+\end{remark}
+
+\section{The subcritical Erd\H{o}s--R\'enyi susceptibility}\label{sec:ER}
+
+Throughout this section $p=c/n$ with $0<c<1$, $z=ce^{-c}$, and $\rho=\rho(c)=ce^{1-c}=ez$. Since $x\mapsto xe^{1-x}$ increases on $(0,1)$ and equals $1$ at $x=1$, we have $\rho(c)\le\rho(c_2)<1$ for $c\le c_2<1$. Let $N(k,s)$ be the number of connected graphs on $k$ labelled vertices with $k-1+s$ edges (so $s$ is the surplus), and let $W_s(z)=\sum_{k\ge1}N(k,s)z^k/k!$.
+
+Lemmas~\ref{lem:exact} and~\ref{lem:tail} below are standard (cf.~\cite{JKLP93} and the usual branching-process domination); we include short proofs to fix constants.
+
+\begin{lemma}\label{lem:exact}
+Let $(n)_k=n(n-1)\cdots(n-k+1)$ and $M=M(k,s)=(k^2+3k)/2-1+s$. Then
+\[
+S(n,c)=\sum_{k=1}^n\sum_{s\ge0}n^{-s}c^{s-1}\,k^2N(k,s)\frac{z^k}{k!}\,R_s(k),\qquad
+R_s(k)=\frac{(n)_k}{n^k}\Big(1-\frac cn\Big)^{kn-M}e^{ck}.
+\]
+\end{lemma}
+
+\begin{proof}
+The component of vertex $1$ is a given set $K\ni1$ of size $k$ if and only if the graph on $K$ is connected and no edge joins $K$ to its complement. There are $\binom{n-1}{k-1}$ such sets, and a given connected graph on $K$ with $k-1+s$ edges is the graph on $K$ with probability $p^{k-1+s}(1-p)^{\binom k2-(k-1+s)}$. Hence
+\[
+\Pb(|\mathcal C(1)|=k)=\binom{n-1}{k-1}(1-p)^{k(n-k)}\sum_{s\ge0}N(k,s)\,p^{k-1+s}(1-p)^{\binom k2-k+1-s}.
+\]
+The exponent of $1-p$ is $kn-M$. Multiplying by $k$, using $k\binom{n-1}{k-1}=k^2(n)_k/(n\,k!)$ and writing $c^{k-1+s}=c^{s-1}z^ke^{ck}$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:W}
+Let $T(z)=\sum_{k\ge1}k^{k-1}z^k/k!$ be the tree function, so that $T=ze^T$. For $|z|<1/e$,
+\[
+W_0=T-\frac{T^2}2,\qquad W_1=\frac12\Big[\log\frac1{1-T}-T-\frac{T^2}2\Big],\qquad W_2=\frac{T^4(6-T)}{24(1-T)^3}.
+\]
+Moreover $T(ce^{-c})=c$ for $0\le c\le1$, and $D=z\,d/dz$ acts as $D=\frac T{1-T}\frac d{dT}$.
+\end{lemma}
+
+\begin{proof}
+These are the generating functions of trees, unicyclic graphs and bicyclic graphs; in the notation of Janson, Knuth, \L uczak and Pittel they are $U$, $\widehat V$ and $\widehat W$ in~\cite[(3.3), (3.5), (3.6)]{JKLP93}, which attribute $\widehat W$ to Bagaev, and Wright~\cite{Wri77} studied the generating functions of connected graphs of every fixed surplus. The value $T(ce^{-c})=c$ holds because $x\mapsto xe^{-x}$ is increasing on $[0,1]$ and $T$ is the inverse branch with $T(0)=0$, and $dT/dz=T/(z(1-T))$ follows by differentiating $T=ze^T$.
+\end{proof}
+
+\begin{remark}
+The program \texttt{code/coefficients.py} computes $N(k,s)$ for $k\le12$ exactly from the exponential formula for connected graphs counted by edges, and checks that they are the coefficients of $W_0,W_1,W_2$. It also checks that $N(k,0)=k^{k-2}$. Output: \texttt{data/coefficients\_out.txt}.
+\end{remark}
+
+\begin{lemma}\label{lem:tail}
+For $0<c<1$, $n\ge1$ and $k\ge1$, $\Pb(|\mathcal C(1)|\ge k)\le\rho^{k-1}$. Consequently $\mathbb{E}\big[|\mathcal C(1)|;|\mathcal C(1)|\ge K\big]\le\big(K+\frac1{1-\rho}\big)\rho^{K-1}$.
+\end{lemma}
+
+\begin{proof}
+Explore the component breadth first. When the $i$-th vertex is processed it reveals $\nu_i\sim\mathrm{Bin}(n-s_i,p)$ new vertices, where $s_i$ is the number of vertices seen so far. We may couple the $\nu_i$ with independent $\xi_i\sim\mathrm{Bin}(n,p)$ so that $\nu_i\le\xi_i$. If $|\mathcal C(1)|\ge k$, the exploration has not stopped after $k-1$ steps, so $1+\sum_{i\le k-1}\nu_i-(k-1)\ge1$. Since $\sum_{i\le k-1}\xi_i\sim\mathrm{Bin}((k-1)n,p)$, the exponential Chebyshev inequality with $\theta=\log(1/c)>0$ gives
+\[
+\Pb\Big(\sum_{i\le k-1}\xi_i\ge k-1\Big)\le e^{-\theta(k-1)}\big(1+p(e^\theta-1)\big)^{(k-1)n}\le\exp\big((k-1)(\log c+1-c)\big)=\rho^{k-1}.
+\]
+The second statement follows from $\mathbb{E}[X;X\ge K]=K\Pb(X\ge K)+\sum_{k>K}\Pb(X\ge k)$.
+\end{proof}
+
+\begin{lemma}\label{lem:R}
+Let $A_s,B_s$ be the polynomials in $k$
+\[
+A_s=-\frac{k(k-1)}2-\frac{kc^2}2+cM,\qquad
+B_s=-\frac{k(k-1)(2k-1)}{12}-\frac{kc^3}3+\frac{c^2M}2.
+\]
+For $n\ge144$, $1\le k\le n^{1/4}$, $0<c<1$ and $s\in\{0,1,2\}$,
+\[
+\Big|R_s(k)-1-\frac{A_s}n-\frac{B_s+A_s^2/2}{n^2}\Big|\le\frac{1800\,k^6}{n^3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\log R_s(k)=\sum_{i<k}\log(1-i/n)+(kn-M)\log(1-c/n)+ck$. For $0\le x\le\frac12$ we have $|\log(1-x)+x+\frac{x^2}2|\le x^3$ and $|\log(1-x)+x+\frac{x^2}2+\frac{x^3}3|\le x^4$. Applying the first to the terms $\log(1-i/n)$ and to $-M\log(1-c/n)$, and the second to $kn\log(1-c/n)$, and using $\sum_{i<k}i=k(k-1)/2$ and $\sum_{i<k}i^2=k(k-1)(2k-1)/6$, we get
+\[
+\log R_s(k)=\frac{A_s}n+\frac{B_s}{n^2}+\Delta,\qquad|\Delta|\le\frac{k^4/4+k^2+k+2}{n^3}\le\frac{5k^4}{n^3},
+\]
+since $M\le k^2+2$ for $s\le2$. Moreover $|A_s|\le4k^2$ and $|B_s|\le3k^3$. Put $x=A_s/n+B_s/n^2+\Delta$. For $k\le n^{1/4}$, $|x|\le12k^2/n\le1$, so $|e^x-1-x-x^2/2|\le|x|^3\le1728k^6/n^3$. Also $|x^2-A_s^2/n^2|=|B_s/n^2+\Delta|\,|2A_s/n+B_s/n^2+\Delta|\le(8k^3/n^2)(16k^2/n)$. Adding $|\Delta|$, $64k^5/n^3$ and $1728k^6/n^3$ gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ER}]
+Fix $0<c_1<c_2<1$, let $c\in[c_1,c_2]$, and put $\rho_2=\rho(c_2)<1$. All constants below depend only on $c_1,c_2$. Let $K=\lceil4\log n/\log(1/\rho_2)\rceil+1$, and take $n$ so large that $K\le n^{1/4}$ and $n\ge144$.
+
+\emph{Large components.} By Lemma~\ref{lem:tail}, the terms $k\ge K$ of Lemma~\ref{lem:exact} sum to at most $(K+1/(1-\rho_2))\rho_2^{K-1}=O(n^{-4}\log n)$.
+
+\emph{Surplus at least three.} Every connected graph with $k-1+s$ edges contains a spanning tree, and the remaining $s$ edges form a subset of the $E=\binom k2-k+1$ pairs outside it, so $N(k,s)\le k^{k-2}\binom Es$. Hence
+\[
+\sum_{s\ge3}N(k,s)p^{k-1+s}(1-p)^{E-s}\le k^{k-2}p^{k-1}\,\Pb(\mathrm{Bin}(E,p)\ge3)\le k^{k-2}p^{k-1}\frac{(Ep)^3}6\le k^{k-2}p^{k-1}\frac{k^6}{48n^3}.
+\]
+Multiplying by $k\binom{n-1}{k-1}(1-p)^{k(n-k)}\le\frac{k\,n^{k-1}}{(k-1)!}e^{-ck}e^{ck^2/n}$ and using $k^2\le n$ and $k^{k}/k!\le e^k$, the contribution of $s\ge3$ and $k<K$ to $S$ is at most
+\[
+\frac{e}{48\,c\,n^3}\sum_{k\ge1}k^{8}\,\frac{k^{k-2}z^k}{k!}\le\frac{e}{48\,c_1n^3}\sum_{k\ge1}k^8\rho^k=O(n^{-3}).
+\]
+
+\emph{Surplus at most two.} We have $N(k,s)\le k^{k-2}\binom Es\le k^{k-2+2s}$, so for any polynomial $P$ of degree $r$ whose coefficients are bounded on $[c_1,c_2]$,
+\begin{equation}\label{eq:poly}
+\sum_{k\ge K}|P(k)|\,k^2N(k,s)\frac{z^k}{k!}\le C\sum_{k\ge K}k^{r+2+2s}\rho^k=O(K^{r+2+2s}\rho_2^K)=O(n^{-3}).
+\end{equation}
+By Lemma~\ref{lem:R} and the same bound, replacing $R_s(k)$ by $1+A_s/n+(B_s+A_s^2/2)/n^2$ for $k<K$ and $s\le2$ costs $O(n^{-3})$ in total. The terms of the resulting sum of total order $n^{-3}$ or smaller, namely $n^{-2}A_2/n$ and $n^{-s}(B_s+A_s^2/2)/n^2$ for $s\ge1$, are $O(n^{-3})$, again by~\eqref{eq:poly} with $K=1$. Finally,~\eqref{eq:poly} extends the remaining sums over $k<K$ to all $k\ge1$ at a cost $O(n^{-3})$. Therefore
+\[
+S=L_0(1)+\frac{L_0(A_0)+L_1(1)}n+\frac{L_0(B_0+A_0^2/2)+L_1(A_1)+L_2(1)}{n^2}+O(n^{-3}),
+\]
+uniformly on $[c_1,c_2]$, where for a polynomial $P(k)$ with coefficients depending on $c$
+\[
+L_s(P)=c^{s-1}\sum_{k\ge1}k^2P(k)N(k,s)\frac{z^k}{k!}=c^{s-1}\big[P(D)D^2W_s\big](z),
+\]
+with $c$ held fixed inside $P(D)$. The series converge absolutely because $z<1/e$. By Lemma~\ref{lem:W} these are rational functions of $T=c$. We have $DW_0=T$, and
+\begin{align*}
+D^2W_0&=\tfrac{T}{1-T}, & D^3W_0&=\tfrac{T}{(1-T)^3}, & D^4W_0&=\tfrac{T(1+2T)}{(1-T)^5},\\
+D^5W_0&=\tfrac{T(1+8T+6T^2)}{(1-T)^7}, & D^6W_0&=\tfrac{T(1+22T+58T^2+24T^3)}{(1-T)^9}, & D^2W_1&=\tfrac{T^3(3-T)}{2(1-T)^4},\\
+D^3W_1&=\tfrac{T^3(9-T)}{2(1-T)^6}, & D^4W_1&=\tfrac{T^3(27+23T-2T^2)}{2(1-T)^8}, & D^2W_2&=\tfrac{T^4(96-31T+12T^2-2T^3)}{24(1-T)^7}.
+\end{align*}
+Thus $f=L_0(1)=c^{-1}D^2W_0=1/(1-c)$. Since $A_0=\frac{c-1}2k^2+\frac{1+3c-c^2}2k-c$,
+\[
+L_0(A_0)+L_1(1)=-\frac c{1-c}-\frac{1+2c}{2(1-c)^4}+\frac{1+3c-c^2}{2(1-c)^3}+\frac{c^3(3-c)}{2(1-c)^4}=g(c).
+\]
+The coefficient of $n^{-2}$ involves the degree-four polynomial $B_0+A_0^2/2$ and $A_1=A_0+c$. Substituting the table gives $h$.
+\end{proof}
+
+\begin{remark}\label{rem:h}
+The program \texttt{code/coefficients.py} verifies the table of derivatives and the displayed computation of $g$, and carries out the substitution giving $h$ symbolically. It also checks $A_s$ and $B_s$ against the series of $\log R_s(k)$, and checks $g$ against~\cite[(1.15)]{FvdHdHH20} with $\lambda=c(n-1)/n$. Independently of the generating functions, \texttt{code/er\_exact.py} computes $S(n,c)$ exactly through the breadth-first exploration chain. All transition weights of that chain are positive, and the computation uses $50$ digits. Components of size at least $K$ are discarded, and the discarded mass is bounded by Lemma~\ref{lem:tail}. At $c=1/7$, $1/4$ and $1/3$ and $n=500$, $2000$, $8000$, $32000$, the quantity $n^2(S-f-g/n)$ tends to $h(c)$. For $c=1/7$ it equals $0.1198836$ at $n=500$ and $0.1201300$ at $n=32000$, against $h(1/7)=0.1201340$. Moreover $n^3(S-f-g/n-h/n^2)$ stabilizes, near $-0.12559$, $-2.8070$ and $-23.02$ respectively. Output: \texttt{data/er\_exact\_out.txt}.
+\end{remark}
+
+\section{Paths on coordinate lines}\label{sec:paths}
+
+For a vertex $x$ and $i\in[d]$, the $i$-line through $x$ is the set of vertices that agree with $x$ outside coordinate $i$; it induces a copy of $K_n$, and every edge of $H(d,n)$ lies in exactly one line. For two distinct vertices $y,y'$ of one line $L$, let $\{y\leftrightarrow_Ly'\}$ be the event that $y$ and $y'$ are joined by an open path using edges of $L$ only, and let
+\[
+\tau=\Pb_p(y\leftrightarrow_Ly')=\frac{S(n,np)-1}{n-1},\qquad \zeta_n=(d-1)(n-1)\tau=(d-1)\big(S(n,np)-1\big).
+\]
+The middle identity holds because $\mathbb{E}|\mathcal C(y)\cap L|=1+(n-1)\tau$ by symmetry.
+
+A \emph{compressed path} of length $j\ge1$ from $0$ is a sequence $x_0=0,x_1,\dots,x_j$ of vertices such that $x_{i-1}$ and $x_i$ differ in exactly one coordinate $e_i$ and $e_{i+1}\ne e_i$ for all $i$. It is \emph{self-avoiding} if $x_0,\dots,x_j$ are distinct. There are exactly $d(d-1)^{j-1}(n-1)^j$ compressed paths of length $j$. Let $\Pb^{\rm w}$ be the uniform measure on them: $e_1$ is uniform on $[d]$, each $e_{i+1}$ is uniform on $[d]\setminus\{e_i\}$, and $x_i$ is obtained from $x_{i-1}$ by replacing coordinate $e_i$ with a uniform different value. Let $\mathrm{SA}_j$ be the event that $x_0,\dots,x_j$ are distinct.
+
+\begin{lemma}\label{lem:BK}
+For every $p$,
+\[
+\chi(p)\le1+\frac d{d-1}\sum_{j\ge1}\zeta_n^j\,\Pb^{\rm w}(\mathrm{SA}_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x\ne0$ and suppose $0\leftrightarrow x$. Choose a self-avoiding open path from $0$ to $x$ and split it into maximal runs of consecutive edges that change the same coordinate. A run changing coordinate $i$ lies in one $i$-line. Its endpoints are distinct, because the path is self-avoiding. Successive runs change different coordinates, by maximality. The endpoints of the runs form a subsequence of the vertices of the path, so they are distinct. Thus the run endpoints form a self-avoiding compressed path $(x_0,\dots,x_j)$ from $0$ to $x$, and the runs are edge-disjoint open witnesses of the events $\{x_{i-1}\leftrightarrow_{L_i}x_i\}$, where $L_i$ is the $e_i$-line through $x_{i-1}$. Hence $\{0\leftrightarrow x\}$ is contained in the union, over self-avoiding compressed paths from $0$ to $x$, of the disjoint occurrences $\{x_0\leftrightarrow_{L_1}x_1\}\circ\cdots\circ\{x_{j-1}\leftrightarrow_{L_j}x_j\}$. These events are increasing, so by the BK inequality of van den Berg and Kesten~\cite{vdBK85} each disjoint occurrence has probability at most $\tau^j$. Summing over $x\ne0$,
+\begin{align*}
+\chi(p)-1&\le\sum_{j\ge1}\tau^j\,\#\{\text{self-avoiding compressed paths of length }j\}\\
+&=\sum_{j\ge1}\tau^jd(d-1)^{j-1}(n-1)^j\,\Pb^{\rm w}(\mathrm{SA}_j),
+\end{align*}
+which is the claim.
+\end{proof}
+
+Dropping $\Pb^{\rm w}(\mathrm{SA}_j)\le1$ gives $\chi\le1+d(S-1)/(1-\zeta_n)$ for $\zeta_n<1$, which is the Galton--Watson bound~\cite[(3.3)]{FvdHdHH20}. Lemma~\ref{lem:BK} improves on this bound through the factor $\Pb^{\rm w}(\mathrm{SA}_j)$.
+
+Fix a block length $k\ge4$. Let $q_k$ be the $\Pb^{\rm w}$-probability, \emph{with the first direction prescribed}, that $x_0,\dots,x_k$ are distinct. By the symmetries of $H(d,n)$ (permutations of the coordinates and of the values in each coordinate), $q_k$ does not depend on the prescribed direction or on the starting vertex.
+
+\begin{lemma}\label{lem:block}
+For $j\ge1$, $\Pb^{\rm w}(\mathrm{SA}_j)\le q_k^{\lfloor j/k\rfloor}$.
+\end{lemma}
+
+\begin{proof}
+For $r\ge1$ let $G_r$ be the event that $x_{(r-1)k},\dots,x_{rk}$ are distinct, so $\mathrm{SA}_j\subseteq\bigcap_{r\le\lfloor j/k\rfloor}G_r$. The pair $(x_i,e_i)$ is a Markov chain. Given the history up to time $(r-1)k$, the next $k$ steps form a walk started at $x_{(r-1)k}$ whose first direction is uniform on $[d]\setminus\{e_{(r-1)k}\}$, or on $[d]$ when $r=1$. Conditioning further on that first direction and using the symmetries, $\Pb^{\rm w}(G_r\mid\text{history})=q_k$. Since $G_1,\dots,G_{r-1}$ are determined by the history, induction gives $\Pb^{\rm w}(\bigcap_{r\le R}G_r)=q_k^R$.
+\end{proof}
+
+For a block of $k$ steps and $0\le s<s+\ell\le k$ with $\ell\ge4$, let $E_{s,\ell}$ be the event that the steps $s+1,\dots,s+\ell$ use exactly two coordinates and that $x_{s+\ell}=x_s$. Since consecutive directions differ, two coordinates are used alternately. Let
+\[
+\Gamma_k=\sum_{\ell=4}^k(k-\ell+1)(d-1)^{2-\ell},\qquad\frac{\Gamma_k}k=\sum_{\ell=4}^k\Big(1-\frac{\ell-1}k\Big)(d-1)^{2-\ell}.
+\]
+Each term of the last sum increases with $k$ and $\sum_{\ell\ge4}(d-1)^{2-\ell}=1/[(d-1)(d-2)]$, so $\Gamma_k/k$ is strictly increasing with limit $1/[(d-1)(d-2)]$.
+
+\begin{lemma}\label{lem:bonf}
+For $n\ge2$ and $k\ge4$,
+\[
+1-q_k\ge\frac{\Gamma_k}{n^2}\Big(1-\frac1{(n-1)^2}\Big)^2-\frac{k^4}{8}\Big(1-\frac1n\Big)^{-k}\frac1{n^3}.
+\]
+In particular $q_k\le1-\Gamma_k/n^2+O_k(n^{-3})$.
+\end{lemma}
+
+\begin{proof}
+Each $E_{s,\ell}$ implies a repeated vertex in the block, so by Bonferroni's inequality
+\[
+1-q_k\ge\sum_{(s,\ell)}\Pb^{\rm w}(E_{s,\ell})-\sum_{(s,\ell)\ne(s',\ell')}\Pb^{\rm w}(E_{s,\ell}\cap E_{s',\ell'}),
+\]
+where the second sum is over unordered pairs.
+
+\emph{Single intervals.} The direction $e_{s+1}$ is arbitrary, $e_{s+2}$ is automatically different, and alternation requires $e_{s+i}=e_{s+i-2}$ for $3\le i\le\ell$, each with conditional probability $1/(d-1)$. Given the direction sequence, the coordinates evolve independently, and a coordinate updated $\mu$ times performs $\mu$ steps of simple random walk on $K_n$. Its return probability is
+\[
+P_\mu=\frac1n\Big[1+(n-1)\Big(\frac{-1}{n-1}\Big)^\mu\Big],
+\]
+since the transition matrix has eigenvalues $1$ and $-1/(n-1)$, the latter with multiplicity $n-1$. On $E_{s,\ell}$ the two coordinates are updated $\lceil\ell/2\rceil\ge2$ and $\lfloor\ell/2\rfloor\ge2$ times, and $P_\mu\ge n^{-1}(1-(n-1)^{-2})$ for $\mu\ge2$. Hence $\Pb^{\rm w}(E_{s,\ell})\ge(d-1)^{2-\ell}n^{-2}(1-(n-1)^{-2})^2$. There are $k-\ell+1$ intervals of length $\ell$, which gives the first term.
+
+\emph{Pairs of intervals.} Condition on the direction sequence $(e_1,\dots,e_k)$. Represent the walk as follows. For each coordinate $i$, updated $\mu_i$ times in the block, take labels $U^i_0,\dots,U^i_{\mu_i}$, independent and uniform on $[n]$ for all $i$. Coordinate $i$ at time $t$ is $U^i_{\nu_i(t)}$, where $\nu_i(t)$ is the number of updates of $i$ up to time $t$. Conditioning on the event $\mathcal D$ that consecutive labels of each coordinate differ gives the walk started from a uniform vertex. Since the events $E_{s,\ell}$ are invariant under permutations of the values in each coordinate, their probabilities are the same as for the walk started at $0$. As $\Pb(\mathcal D)=(1-1/n)^k$,
+\[
+\Pb^{\rm w}(E_{s,\ell}\cap E_{s',\ell'}\mid e)\le(1-1/n)^{-k}\,\Pb(E_{s,\ell}\cap E_{s',\ell'}\text{ for i.i.d.\ labels}\mid e).
+\]
+Given alternation on $I=(s,s+\ell]$ in coordinates $\alpha,\beta$, the event $E_{s,\ell}$ is the pair of equalities $U^\alpha_{\nu_\alpha(s)}=U^\alpha_{\nu_\alpha(s+\ell)}$ and $U^\beta_{\nu_\beta(s)}=U^\beta_{\nu_\beta(s+\ell)}$, each between two distinct labels. Consider the graph on the labels whose edges are the four equalities of $I$ and $I'=(s',s'+\ell']$. For independent uniform labels, the probability of all equalities is $n^{-r}$, where $r$ is the rank of this graph (the number of labels minus the number of components). The two edges of $I$ lie in different coordinates and have rank $2$. If $r=2$, each edge of $I'$ joins two labels in a component of the edges of $I$; these components are single edges. So $I'$ uses the same coordinates $\{\alpha,\beta\}$, and $\nu_\alpha(s')=\nu_\alpha(s)$ and $\nu_\beta(s')=\nu_\beta(s)$. If, say, $s'<s$, then no update of $\alpha$ or $\beta$ occurs at times $s'+1,\dots,s$, contradicting that step $s'+1$ of $I'$ updates $\alpha$ or $\beta$; symmetrically $s'>s$ is impossible. Hence $s'=s$, and the same argument at the right endpoints gives $s'+\ell'=s+\ell$, so $I'=I$. Therefore $r\ge3$ for $I\ne I'$, and $\Pb^{\rm w}(E_{s,\ell}\cap E_{s',\ell'})\le(1-1/n)^{-k}n^{-3}$. There are $(k-2)(k-3)/2\le k^2/2$ intervals, hence at most $k^4/8$ pairs.
+\end{proof}
+
+\begin{remark}\label{rem:exact}
+In fact $1-q_k=\Gamma_k/n^2+O_k(n^{-3})$. A repeat $x_s=x_{s+\ell}$ requires every coordinate updated in $(s,s+\ell]$ to return. A coordinate updated once cannot return, and $P_\mu\le1/(n-1)$ for all $\mu\ge1$. So intervals that use at least three coordinates contribute at most $k^2(n-1)^{-3}$ in total, and the alternating intervals contribute at most $\Gamma_k(n-1)^{-2}$. Thus the $n^{-2}$ coefficient in Lemma~\ref{lem:bonf} is sharp, and self-avoidance inside blocks gives nothing more at order $n^{-2}$. The program \texttt{code/block\_exact.py} computes $q_k$ exactly as a rational function of $n$. It enumerates the direction sequences up to relabelling of coordinates, and for each coordinate the pattern of equal values along its updates, a pattern with $b$ distinct values having probability $(n-1)_{b-1}/(n-1)^{\mu}$. It confirms that the expansion of $1-q_k$ in powers of $1/(n-1)$ has no terms of order $1$ or $(n-1)^{-1}$ and has coefficient exactly $\Gamma_k$ at $(n-1)^{-2}$. This holds for $(k,d)=(4,4)$, $(5,3)$, $(5,4)$, $(5,7)$, $(6,4)$, $(6,7)$, $(7,4)$, $(7,7)$, $(8,5)$, and $(k,7)$ for $k=8,\dots,11$. For example $\Gamma_7=985/7776=0.1266718$ at $d=7$, while $n^2(1-q_7)=0.1266745$ at $n=10^5$. Output: \texttt{data/block\_exact\_out.txt}. The program \texttt{code/check\_returns.py} enumerates all five-step compressed walks with a fixed first step for $d\in\{3,4,7\}$ and $n\in\{3,4,5\}$. It confirms $1-q_5=2/Q^2+(n-3)/Q^3$ with $Q=(d-1)(n-1)$, whose $n^{-2}$ coefficient is $\Gamma_5=2/(d-1)^2+1/(d-1)^3$. Output: \texttt{data/return\_check.txt}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $c_0=1/d$, $t<1/[d^2(d-2)]$ and
+\[
+p_n=\frac{c_n}n,\qquad c_n=c_0+\frac{a}n+\frac{b+t}{n^2},
+\]
+with $a=a(d)$ and $b=b(d)$ from~\eqref{eq:ab}.
+
+\emph{Step 1: the line ratio.} The point $c_n$ lies in a fixed compact subset of $(0,1)$ for large $n$, so Theorem~\ref{thm:ER} and Taylor expansion of the rational functions $f,g,h$ at $c_0$ give
+\[
+S(n,c_n)=f(c_0)+\frac{f'a+g}{n}+\frac{f'(b+t)+\frac12f''a^2+g'a+h}{n^2}+O(n^{-3}),
+\]
+with $f,g,h$ and their derivatives evaluated at $c_0$. Now $f(c_0)=d/(d-1)$ and $f'(c_0)=d^2/(d-1)^2$. The values~\eqref{eq:ab} are exactly
+\[
+a=-\frac{g}{f'},\qquad b=-\frac{h+g'a+\frac12f''a^2}{f'}\qquad\text{at }c_0,
+\]
+which is verified in \texttt{code/coefficients.py}. Hence $S(n,c_n)=\frac d{d-1}+\frac{d^2}{(d-1)^2}\frac t{n^2}+O(n^{-3})$, and
+\[
+\zeta_n=(d-1)\big(S(n,c_n)-1\big)=1+\frac{d^2}{d-1}\,\frac t{n^2}+O(n^{-3}).
+\]
+
+\emph{Step 2: the block ratio.} Since $t\,d^2/(d-1)<1/[(d-1)(d-2)]=\lim_k\Gamma_k/k$, we can fix $k\ge4$ with $\Gamma_k/k>t\,d^2/(d-1)$, and put $\delta=\Gamma_k-k\,t\,d^2/(d-1)>0$. By Step~1 and Lemma~\ref{lem:bonf},
+\[
+\zeta_n^kq_k\le\Big(1+\frac{k\,t\,d^2}{(d-1)n^2}+O(n^{-3})\Big)\Big(1-\frac{\Gamma_k}{n^2}+O(n^{-3})\Big)\le1-\frac{\delta}{2n^2}
+\]
+for all large $n$.
+
+\emph{Step 3: susceptibility.} Write $j=rk+i$ with $r\ge0$ and $0\le i<k$. By Lemmas~\ref{lem:BK} and~\ref{lem:block},
+\[
+\chi(p_n)\le1+\frac d{d-1}\sum_{i=0}^{k-1}\zeta_n^i\sum_{r\ge0}(\zeta_n^kq_k)^r\le1+\frac d{d-1}\,k\,\max(1,\zeta_n)^k\,\frac{2n^2}\delta=O(n^2).
+\]
+
+\emph{Step 4: comparison with $p_c$.} Since $d\ge7$, $n^2=o(n^{d/3})$, so $\chi(p_n)<\lambda n^{d/3}=\chi(p_c)$ for large $n$. As $\chi$ is strictly increasing in $p$, $p_n<p_c$, that is $n^3[p_c-1/(dn)-a/n^2]>b+t$ for all large $n$. Letting $t\uparrow1/[d^2(d-2)]$ proves the theorem.
+\end{proof}
+
+\begin{remark}
+Steps 1--3 do not use $d\ge7$. For every $d\ge3$ they show that $\chi(p_n)=O(n^2)$, so the conclusion of Theorem~\ref{thm:main} holds for any sequence of critical values $p'_c$ with $\chi(p'_c)/n^2\to\infty$. The condition $d\ge7$ enters only through $n^2=o(\lambda n^{d/3})$; for $d\le6$ the bound $O(n^2)$ is not small compared with $\lambda n^{d/3}$, so the comparison with $p_c$ fails. Without the self-avoidance factor, that is with $q_k$ replaced by $1$, the same argument gives $\liminf_n n^3[p_c-1/(dn)-a/n^2]\ge b(d)$ and nothing more. This is the comparison of~\cite[(3.3)--(3.6)]{FvdHdHH20} with Theorem~\ref{thm:ER} inserted.
+\end{remark}
+
+\begin{remark}
+The values $a(7)=601/3528$, $b(7)=127871/666792$, $1/[d^2(d-2)]=1/245$ and their sum $652963/3333960$, the values of $\Gamma_k/k$ at $d=7$ (for instance $\Gamma_{12}/12=0.02444$ against the limit $1/30$), and $\Gamma_5=13/216$ at $d=7$ are printed by \texttt{code/coefficients.py} into \texttt{data/coefficients\_out.txt}.
+\end{remark}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{A matching upper bound.} For $d\ge7$, does $n^3[p_c-1/(dn)-a(d)/n^2]$ converge, and what is its limit? For $d\ge10$ the term of order $n^{-4}$ also lies outside the window and is needed as well. The proof stops at Lemma~\ref{lem:BK}. That lemma bounds $\chi$ from above, and an upper bound on $\chi(p)$ only shows $p<p_c$, so it yields lower bounds on $p_c$ and nothing else. An upper bound on $p_c$ needs a lower bound on $\chi$ that accounts for cycles leaving a line. In~\cite[Section~5]{FvdHdHH20} this comes from the lace expansion, whose error terms there are of order $m^{-3}$, and these would have to be computed to the next order.
+
+\item \emph{Beyond path sums.} Is $\liminf_n n^3[p_c-1/(dn)-a(d)/n^2]>b(d)+1/[d^2(d-2)]$ for $d\ge7$? Remark~\ref{rem:exact} shows that the self-avoidance gain in Lemma~\ref{lem:bonf} is exact at order $n^{-2}$, so refining the block events cannot help, and the next question asks whether full self-avoidance can. The loss is in the union bound inside Lemma~\ref{lem:BK}: a configuration in which several compressed paths from $0$ to $x$ are open is counted once for each of them. The simplest instance is given by the two orders of two steps in different coordinates joining the same pair of vertices. An improvement must bound $\Pb(0\leftrightarrow x)$ by less than the sum over compressed paths, for instance by inclusion--exclusion over pairs of witnesses. The BK inequality in Lemma~\ref{lem:BK} is an equality for runs in different lines, whose events depend on disjoint sets of edges. Two runs of a compressed path lie in the same line only if every other coordinate changed between them returns, which has probability of order $n^{-1}$ per step (for example $\alpha\beta\alpha\beta\alpha$ with the $\beta$-coordinate returning). Whether the BK inequality loses at order $n^{-2}$ per step for such pairs is not settled here; an expansion of the subcritical connection probabilities to leading order indicates that $\Pb(\{y\leftrightarrow_Ly'\}\circ\{w\leftrightarrow_Lw'\})=\tau^2(1+O(n^{-2}))$ for distinct vertices $y,y',w,w'$ of one line $L$, which would make this loss of order $n^{-3}$ per step.
+
+\item \emph{The sign of the third coefficient.} Is the coefficient of $m^{-3}$ positive at $d=7$, in the sense that $\liminf_n m^3[p_c-1/m-\frac{97}{72}m^{-2}]>0$ (here $\frac{97}{72}=(2d^2-1)/[2(d-1)^2]$ at $d=7$)? Corollary~\ref{cor:m} gives the lower bound $-6647/9720$. In these units the self-avoidance increment contributes $d^3/[d^2(d-2)]=7/5$, and a further gain of $6647/9720\approx0.684$ would be needed. The proof stops for the same reason as in the previous question.
+
+\item \emph{Sharpness of the path bound.} Let $\Xi(p)=1+\frac d{d-1}\sum_j\zeta_n^j\Pb^{\rm w}(\mathrm{SA}_j)$ be the bound of Lemma~\ref{lem:BK}. Is $\Xi(p_n)\ge\lambda n^{d/3}$ for large $n$ when $c_n=c_0+a/n+(b+t)/n^2$ with $t>1/[d^2(d-2)]$? An affirmative answer would show that Theorem~\ref{thm:main} is the best bound obtainable from Lemma~\ref{lem:BK}. The proof stops at Lemma~\ref{lem:block}, which gives only an upper bound on $\Pb^{\rm w}(\mathrm{SA}_j)$. A matching lower bound for $j$ of order $n^2$ requires showing that, to leading order, the only repeats of the walk are the short alternating returns of Lemma~\ref{lem:bonf}. This means controlling returns over long time spans, of which there are of order $j^2$ candidate pairs, each of probability of order $n^{-d}$ after mixing, and the dependence between neighbouring blocks.
+
+\item \emph{Uniformity up to the window.} Does
+\[
+S(n,c)=f(c)+\frac{g(c)}n+\frac{h(c)}{n^2}+O\Big(\frac1{(1-c)^{10}n^3}\Big)
+\]
+hold uniformly for $0<c\le1-n^{-1/3}$, as~\cite[(1.7)]{Rat18} does one order lower with error $O((1-c)^{-7}n^{-2})$? The proof of Theorem~\ref{thm:ER} stops at Lemma~\ref{lem:tail} and~\eqref{eq:poly}. Its constants involve $\sum_kk^r\rho^k\asymp(1-\rho)^{-r-1}$ with $1-\rho(c)\sim(1-c)^2/2$, and they degenerate as $c\uparrow1$. The truncation at $K\asymp\log n/\log(1/\rho)$ also fails once $1-c$ is a negative power of $n$. The steps of Section~\ref{sec:ER} do not depend on the order except through the generating functions $W_s$ and the Taylor expansion of $R_s$, so the same question can be asked for every fixed order.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of the remarks, which verify the generating functions, the coefficients $f,g,h,a,b$ and the conversions between normalizations, compute the Erd\H{o}s--R\'enyi susceptibility exactly, and enumerate the block probabilities $q_k$, are in the directory \texttt{code/} distributed with the source of this paper, and their outputs are in \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs, programs and text of this paper were produced with generative AI systems, as detailed below. Theorems~\ref{thm:main} and~\ref{thm:ER} and the program \texttt{check\_returns.py} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the other programs in \texttt{code/}; it also wrote out the remainder estimates of Section~\ref{sec:ER} and the rank argument in Lemma~\ref{lem:bonf}. No proof assistant was used. The problem is due to Heydenreich and van der Hofstad~\cite{HvdH17} and to Federico, van der Hofstad, den Hollander and Hulshof~\cite{FvdHdHH20}, whose second-order expansion and branching-process comparison this paper refines; the definition~\eqref{eq:pc} of the critical value is due to Borgs, Chayes, van der Hofstad, Slade and Spencer~\cite{BCHSS05a}, the generating functions of Lemma~\ref{lem:W} to Wright~\cite{Wri77}, Bagaev and Janson, Knuth, \L uczak and Pittel~\cite{JKLP93}, and the BK inequality to van den Berg and Kesten~\cite{vdBK85}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BCHSS05a}
+C.~Borgs, J.~T.~Chayes, R.~van der Hofstad, G.~Slade and J.~Spencer,
+\emph{Random subgraphs of finite graphs: I. The scaling window under the triangle condition},
+Random Structures Algorithms \textbf{27} (2005), no.~2, 137--184. \url{https://doi.org/10.1002/rsa.20051}
+
+\bibitem{BCHSS05b}
+C.~Borgs, J.~T.~Chayes, R.~van der Hofstad, G.~Slade and J.~Spencer,
+\emph{Random subgraphs of finite graphs. II. The lace expansion and the triangle condition},
+Ann.\ Probab.\ \textbf{33} (2005), no.~5, 1886--1944. \url{https://doi.org/10.1214/009117905000000260}
+
+\bibitem{FvdHdHH20}
+L.~Federico, R.~van der Hofstad, F.~den Hollander and T.~Hulshof,
+\emph{Expansion of percolation critical points for Hamming graphs},
+Combin.\ Probab.\ Comput.\ \textbf{29} (2020), no.~1, 68--100. \url{https://doi.org/10.1017/S0963548319000208}; arXiv:1701.02099.
+
+\bibitem{HvdH17}
+M.~Heydenreich and R.~van der Hofstad,
+\emph{Progress in High-Dimensional Percolation and Random Graphs},
+CRM Short Courses, Springer, Cham, 2017. \url{https://doi.org/10.1007/978-3-319-62473-0}
+
+\bibitem{JKLP93}
+S.~Janson, D.~E.~Knuth, T.~\L uczak and B.~Pittel,
+\emph{The birth of the giant component},
+Random Structures Algorithms \textbf{4} (1993), no.~3, 233--358. \url{https://doi.org/10.1002/rsa.3240040303}
+
+\bibitem{JL08}
+S.~Janson and M.~J.~Luczak,
+\emph{Susceptibility in subcritical random graphs},
+J.\ Math.\ Phys.\ \textbf{49} (2008), no.~12, 125207. \url{https://doi.org/10.1063/1.2982848}
+
+\bibitem{Rat18}
+B.~R\'ath,
+\emph{A moment-generating formula for Erd\H{o}s--R\'enyi component sizes},
+Electron.\ Commun.\ Probab.\ \textbf{23} (2018), paper no.~24, 14~pp. \url{https://doi.org/10.1214/18-ECP126}
+
+\bibitem{vdBK85}
+J.~van den Berg and H.~Kesten,
+\emph{Inequalities with applications to percolation and reliability},
+J.\ Appl.\ Probab.\ \textbf{22} (1985), no.~3, 556--569. \url{https://doi.org/10.2307/3213860}
+
+\bibitem{Wri77}
+E.~M.~Wright,
+\emph{The number of connected sparsely edged graphs},
+J.\ Graph Theory \textbf{1} (1977), no.~4, 317--330. \url{https://doi.org/10.1002/jgt.3190010407}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
